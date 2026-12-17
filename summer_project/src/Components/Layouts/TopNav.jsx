@@ -1,15 +1,17 @@
 import {FaBell,FaUserCircle} from 'react-icons/fa'
 import { Link,useLocation,useNavigate } from 'react-router-dom';
+import { useAppDispatch } from '../../store/hooks';
+import { logout } from '../../store/slices/authSlice';
 
 const TopNav = () => {
 
-    const handlelogout = () =>{
-        
-        localStorage.removeItem('token');
-        navigate('/login')
-    }
-
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
+
+    const handlelogout = () =>{
+        dispatch(logout());
+        navigate('/login', { replace: true });
+    }
 
     const location = useLocation();
 
