@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Select from "react-select";
 import { useState, useEffect } from "react";
 import { IoPersonOutline } from "react-icons/io5";
 import { API_BASE_URL } from '../../utils/api';
@@ -10,9 +9,9 @@ import axios from "axios";
 const Admin = () => {
   const [admins, setAdmins] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [, setTotalPages] = useState(1);
+  const [, setLoading] = useState(true);
+  const [, setError] = useState(null);
 
   useEffect(() => {
     const fetchAdmins = async (page) => {

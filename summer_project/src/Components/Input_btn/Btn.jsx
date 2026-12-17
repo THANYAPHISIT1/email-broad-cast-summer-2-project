@@ -2,6 +2,7 @@ import axios from 'axios'; // Import Axios
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../../utils/api';
 
+// eslint-disable-next-line no-unused-vars -- recipientEveryone is not sent yet (plan item 3, Every customer)
 function Btn({ handleNext, handlePrevious, currentIndex, totalSteps, broadcastName, email, selectedLevel , selectedTID, tag, blacklist, sqlDate, fromName,recipientEveryone }) {
   console.log(broadcastName, email, selectedLevel , selectedTID, tag,)
   const navigate = useNavigate();

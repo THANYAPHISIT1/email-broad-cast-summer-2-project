@@ -22,8 +22,9 @@ const BCReview = ({ recipientTitle, contentName, onDateChange, recipientEveryone
       return `${datePart}`;
     };
 
-    setSqlDate(toSqlDate(bschedule));
-    onDateChange(sqlDate);
+    const newSqlDate = toSqlDate(bschedule);
+    setSqlDate(newSqlDate);
+    onDateChange(newSqlDate);
   }, [bschedule,onDateChange]);
 
   console.log(sqlDate);
