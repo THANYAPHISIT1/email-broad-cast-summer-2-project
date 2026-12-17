@@ -5,13 +5,11 @@ import { API_BASE_URL } from '../../../utils/api';
 import { Pagination } from "@nextui-org/react";
 
 
-const BCContent = ({ setContentName, setSelectedTemplate, broadcastName, email, selectedLevel , tag, blacklist, sqlDate, fromName,recipientEveryone }) => {
+const BCContent = ({ setContentName, setSelectedTemplate }) => {
   const [templates, setTemplates] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [highlightedTemplate, setHighlightedTemplate] = useState(null);
-  const [selectedTID, setSelectedTID] = useState(null);
-  const [selectedTName, setSelectedTName] = useState(null);
 
   const navigate = useNavigate();
 
@@ -44,8 +42,6 @@ const BCContent = ({ setContentName, setSelectedTemplate, broadcastName, email, 
       (template) => template.TID === templateId,
       (template) => template.TName ===  templateName
     );
-    setSelectedTID(templateId);
-    setSelectedTName(templateName);
     setSelectedTemplate({ TID: templateId, TName: templateName });
     setHighlightedTemplate(templateId);
     setContentName(selectedTemplate.TName);

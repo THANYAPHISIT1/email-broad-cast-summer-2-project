@@ -12,7 +12,6 @@ const Template = () => {
   const [templates, setTemplates] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [highlightedTemplate, setHighlightedTemplate] = useState(null);
 
   const navigate = useNavigate();
 

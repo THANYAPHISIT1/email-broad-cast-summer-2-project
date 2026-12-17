@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { formatDate } from '../../utils/date';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
   fetchBroadcasts,

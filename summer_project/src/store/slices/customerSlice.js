@@ -58,7 +58,7 @@ export const updateCustomer = createAsyncThunk(
   async ({ cusId, customerData }, { getState, rejectWithValue }) => {
     try {
       const { auth } = getState();
-      const response = await axios.put(
+      await axios.put(
         `${API_BASE_URL}/customers/${cusId}`,
         customerData,
         {

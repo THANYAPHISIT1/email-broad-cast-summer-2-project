@@ -51,6 +51,7 @@ const CtrBroadcast = () => {
 
     const components = [
         <BCRecipients
+          key="recipients"
           setRecipientTitle={setRecipientTitle}
           selectedLevel={selectedLevel}
           setSelectedLevel={setSelectedLevel}
@@ -62,6 +63,7 @@ const CtrBroadcast = () => {
           setRecipientEveryone={setRecipientEveryone}
         />,
         <BCContent 
+            key="content"
             setContentName={setContentName} 
             setSelectedTemplate={setSelectedTemplate} 
             email={email}
@@ -74,6 +76,7 @@ const CtrBroadcast = () => {
             recipientEveryone={recipientEveryone}
         />,
         <BCReview
+            key="review"
             recipientTitle={recipientTitle}
             selectedLevel={selectedLevel}
             email={email}
