@@ -24,6 +24,7 @@ const BCRecipients = ({ setRecipientTitle, selectedLevel, setSelectedLevel, emai
 
   const handleChange = (option) => {
     setSelectedLevel(option);
+    setRecipientEveryone("");
     if (option) {
       setRecipientTitle(`Send by Level: ${option.value}`);
       setSelectedOption("level");
@@ -34,12 +35,14 @@ const BCRecipients = ({ setRecipientTitle, selectedLevel, setSelectedLevel, emai
     setSelectedOption("email");
     setRecipientTitle("Send by Email");
     setSelectedLevel(null); // Clear the level if sending by email
+    setRecipientEveryone("");
   };
 
   const handleSendByLevelClick = () => {
     setSelectedOption("level");
     setRecipientTitle("Send by Level");
     setEmail(""); // Clear the email input
+    setRecipientEveryone("");
   };
 
   const handleEveryCustomerClick = () => {
@@ -56,6 +59,7 @@ const BCRecipients = ({ setRecipientTitle, selectedLevel, setSelectedLevel, emai
     setIsMatchConOpen(true);
     setIsEveryCustomerOpen(false);
     setRecipientTitle("People Matching Conditions");
+    setRecipientEveryone("");
   };
 
   const handleEmailChange = (e) => {

@@ -11,7 +11,7 @@ import CustomerEdit from "./Pages/Customers/CustomerEdit";
 import TestingGround from "./TestingGround";
 import CtrBroadcast from "./Pages/Broadcasts/CtrBroadcast";
 import Admin from "./Pages/Admin/Admin";
-import AddNewAdmin from "./Pages/Admin/DetailandEditAdmin";
+import AddNewAdmin from "./Pages/Admin/AddNewAdmin";
 import AdminEdit from "./Pages/Admin/AdminEdit";
 import DetailAndEditAdmin from "./Pages/Admin/DetailandEditAdmin";
 import UpdateTemplate from "./Pages/Templates/TemplateEdit";
