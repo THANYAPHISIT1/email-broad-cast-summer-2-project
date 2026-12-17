@@ -56,6 +56,7 @@ const CtrBroadcast = () => {
           selectedLevel={selectedLevel}
           setSelectedLevel={setSelectedLevel}
           email={email}
+          tag={tag}
           setTag={setTag}
           setEmail={setEmail}
           blacklist={blacklist}
@@ -84,7 +85,6 @@ const CtrBroadcast = () => {
             selectedTID={selectedTID}
             selectedTName={selectedTName}
             onDateChange={handleDateChange}
-            recipientEveryone={recipientEveryone}
         />,      
     ];
     const [currentIndex, setCurrentIndex] = useState(0);

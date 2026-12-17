@@ -6,28 +6,15 @@ import { FaClock } from "react-icons/fa6";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-time-picker/dist/TimePicker.css";
+import { toLocalSqlDate } from "../../../utils/date";
 
 
-const BCReview = ({ recipientTitle, contentName, onDateChange, recipientEveryone }) => {
+const BCReview = ({ recipientTitle, contentName, onDateChange }) => {
   const [bschedule, setBSchedule] = useState(new Date());
-  const [sqlDate, setSqlDate] = useState("");
-
-
-  console.log(recipientEveryone);
 
   useEffect(() => {
-    const toSqlDate = (date) => {
-      const isoString = date.toISOString();
-      const [datePart] = isoString.split("T");
-      return `${datePart}`;
-    };
-
-    const newSqlDate = toSqlDate(bschedule);
-    setSqlDate(newSqlDate);
-    onDateChange(newSqlDate);
-  }, [bschedule,onDateChange]);
-
-  console.log(sqlDate);
+    onDateChange(toLocalSqlDate(bschedule));
+  }, [bschedule, onDateChange]);
 
   return (
     <div>
@@ -86,7 +73,7 @@ const BCReview = ({ recipientTitle, contentName, onDateChange, recipientEveryone
                 </label>
                 <DatePicker
                   selected={bschedule}
-                  onChange={(date) => setBSchedule(date)}
+                  onChange={(date) => date && setBSchedule(date)}
                   dateFormat="MMMM d, yyyy"
                   className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                 />

@@ -45,3 +45,17 @@ export const isToday = (dateString) => {
     date.getFullYear() === today.getFullYear()
   );
 };
+
+/**
+ * Format a Date as "yyyy-mm-dd" in the browser's local time zone.
+ * Unlike toISOString(), this keeps the day the user picked: in Bangkok
+ * (UTC+7) a date picked before 07:00 would otherwise become the day before.
+ * @param {Date} date
+ * @returns {string}
+ */
+export const toLocalSqlDate = (date) => {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+};
