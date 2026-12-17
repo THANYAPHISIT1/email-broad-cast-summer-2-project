@@ -1,5 +1,6 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://178.128.48.196:8000";
+// Set in .env (see .env.example). vite.config.js stops the dev server and the
+// build when it is missing, and the build also requires https://.
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 import axios from "axios";
 

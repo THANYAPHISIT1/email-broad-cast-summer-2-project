@@ -96,8 +96,9 @@ const MyComponent = () => {
 
 ### Environment Configuration
 ```bash
-# .env (not included in repo)
-VITE_API_BASE_URL=http://178.128.48.196:8000
+# .env (not included in repo; copy .env.example)
+# Must start with https:// for `pnpm build`
+VITE_API_BASE_URL=https://your-api-host
 VITE_NODE_ENV=development
 ```
 
