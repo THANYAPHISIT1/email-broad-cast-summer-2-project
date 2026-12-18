@@ -1,13 +1,11 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import { apiClient } from "../../utils/api";
 
-import { API_BASE_URL } from "../../utils/api";
 
 export const fetchBroadcasts = createAsyncThunk(
   "broadcast/fetchBroadcasts",
-  async (params, { getState, rejectWithValue }) => {
+  async (params, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
       const {
         page = 1,
         status = null,
@@ -27,10 +25,7 @@ export const fetchBroadcasts = createAsyncThunk(
       }
       if (filter) queryParams.filter = filter;
 
-      const response = await axios.get(`${API_BASE_URL}/broadcasts`, {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
+      const response = await apiClient.get(`/broadcasts`, {
         params: queryParams,
       });
 
@@ -45,14 +40,9 @@ export const fetchBroadcasts = createAsyncThunk(
 
 export const fetchFilterTags = createAsyncThunk(
   "broadcast/fetchFilterTags",
-  async (_, { getState, rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      const response = await axios.get(`${API_BASE_URL}/filtertags`, {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      });
+      const response = await apiClient.get(`/filtertags`);
 
       return response.data.BTags || [];
     } catch (error) {

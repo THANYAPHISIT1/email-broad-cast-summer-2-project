@@ -3,8 +3,7 @@ import Select from 'react-select';
 import CreatableSelect from 'react-select/creatable';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import axios from 'axios';
-import { API_BASE_URL } from '../../utils/api';
+import { apiClient } from "../../utils/api";
 
 const customStyles = {
   control: base => ({
@@ -26,13 +25,8 @@ const Filter = ({ onStatusChange, onTagChange, onFilterChange, onDateRangeChange
 
   const fetchTags = async () => {
     try {
-      const authToken = localStorage.getItem('token');
 
-      const response = await axios.get(`${API_BASE_URL}/filtertags`, {
-        headers: {
-          'Authorization': `Bearer ${authToken}`,
-        },
-      });
+      const response = await apiClient.get(`/filtertags`);
 
       console.log('API Response:', response.data);
 

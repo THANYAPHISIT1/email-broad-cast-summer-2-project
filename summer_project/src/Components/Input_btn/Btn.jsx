@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import { API_BASE_URL } from '../../utils/api';
 import { validateBroadcast } from '../../utils/broadcastValidation';
+import { apiClient } from "../../utils/api";
 
 function Btn({ handleNext, handlePrevious, currentIndex, totalSteps, broadcastName, email, selectedLevel, selectedTID, tag, blacklist, sqlDate, fromName, recipientEveryone }) {
   const navigate = useNavigate();
@@ -25,11 +24,10 @@ function Btn({ handleNext, handlePrevious, currentIndex, totalSteps, broadcastNa
     setErrorMessage('');
     submittingRef.current = true;
     setIsSubmitting(true);
-    const authToken = localStorage.getItem('token');
 
     try {
-      await axios.post(
-        `${API_BASE_URL}/broadcasts`,
+      await apiClient.post(
+        `/broadcasts`,
         {
           BName: broadcastName,
           BSchedule: sqlDate || '',
@@ -38,11 +36,6 @@ function Btn({ handleNext, handlePrevious, currentIndex, totalSteps, broadcastNa
           BRecipient: recipient,
           TID: selectedTID,
           blacklist: blacklist || ''
-        },
-        {
-          headers: {
-            'Authorization': `Bearer ${authToken}`
-          }
         }
       );
       navigate('/');

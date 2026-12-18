@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
-import { API_BASE_URL } from '../../../utils/api';
 import { Pagination } from "@nextui-org/react";
+import { apiClient } from "../../../utils/api";
 
 
 const BCContent = ({ setContentName, setSelectedTemplate }) => {
@@ -16,14 +15,8 @@ const BCContent = ({ setContentName, setSelectedTemplate }) => {
   useEffect(() => {
     const fetchTemplates = async () => {
       try {
-        const authToken = localStorage.getItem("token");
-        const response = await axios.get(
-          `${API_BASE_URL}/templates?page=${currentPage}`,
-          {
-            headers: {
-              Authorization: `Bearer ${authToken}`,
-            },
-          }
+        const response = await apiClient.get(
+          `/templates?page=${currentPage}`
         );
         const data = response.data;
         setTemplates(data.templates);

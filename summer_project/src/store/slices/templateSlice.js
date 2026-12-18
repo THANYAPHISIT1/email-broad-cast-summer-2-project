@@ -1,20 +1,13 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import { apiClient } from "../../utils/api";
 
-import { API_BASE_URL } from "../../utils/api";
 
 export const fetchTemplates = createAsyncThunk(
   "template/fetchTemplates",
-  async ({ page = 1 }, { getState, rejectWithValue }) => {
+  async ({ page = 1 }, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      const response = await axios.get(
-        `${API_BASE_URL}/templates?page=${page}`,
-        {
-          headers: {
-            Authorization: `Bearer ${auth.token}`,
-          },
-        }
+      const response = await apiClient.get(
+        `/templates?page=${page}`
       );
 
       return response.data;
@@ -28,14 +21,9 @@ export const fetchTemplates = createAsyncThunk(
 
 export const fetchTemplate = createAsyncThunk(
   "template/fetchTemplate",
-  async (tid, { getState, rejectWithValue }) => {
+  async (tid, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      const response = await axios.get(`${API_BASE_URL}/templates/${tid}`, {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      });
+      const response = await apiClient.get(`/templates/${tid}`);
 
       return response.data;
     } catch (error) {

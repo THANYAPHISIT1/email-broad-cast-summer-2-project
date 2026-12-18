@@ -1,13 +1,11 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import { apiClient } from "../../utils/api";
 
-import { API_BASE_URL } from "../../utils/api";
 
 export const fetchCustomers = createAsyncThunk(
   "customer/fetchCustomers",
-  async ({ page = 1, selectedLevel = [] }, { getState, rejectWithValue }) => {
+  async ({ page = 1, selectedLevel = [] }, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
       const tagsQuery =
         selectedLevel.length > 0
           ? `&selectedLevel=${selectedLevel
@@ -15,13 +13,8 @@ export const fetchCustomers = createAsyncThunk(
               .join(",")}`
           : "";
 
-      const response = await axios.get(
-        `${API_BASE_URL}/customers?page=${page}${tagsQuery}`,
-        {
-          headers: {
-            Authorization: `Bearer ${auth.token}`,
-          },
-        }
+      const response = await apiClient.get(
+        `/customers?page=${page}${tagsQuery}`
       );
 
       return response.data;
@@ -35,14 +28,9 @@ export const fetchCustomers = createAsyncThunk(
 
 export const fetchCustomer = createAsyncThunk(
   "customer/fetchCustomer",
-  async (cusId, { getState, rejectWithValue }) => {
+  async (cusId, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      const response = await axios.get(`${API_BASE_URL}/customers/${cusId}`, {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      });
+      const response = await apiClient.get(`/customers/${cusId}`);
 
       return response.data.customer[0];
     } catch (error) {
@@ -55,17 +43,11 @@ export const fetchCustomer = createAsyncThunk(
 
 export const updateCustomer = createAsyncThunk(
   "customer/updateCustomer",
-  async ({ cusId, customerData }, { getState, rejectWithValue }) => {
+  async ({ cusId, customerData }, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      await axios.put(
-        `${API_BASE_URL}/customers/${cusId}`,
-        customerData,
-        {
-          headers: {
-            Authorization: `Bearer ${auth.token}`,
-          },
-        }
+      await apiClient.put(
+        `/customers/${cusId}`,
+        customerData
       );
 
       return { cusId, ...customerData };
@@ -79,14 +61,9 @@ export const updateCustomer = createAsyncThunk(
 
 export const deleteCustomer = createAsyncThunk(
   "customer/deleteCustomer",
-  async (cusId, { getState, rejectWithValue }) => {
+  async (cusId, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      await axios.put(`${API_BASE_URL}/customers/delete/${cusId}`, null, {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      });
+      await apiClient.put(`/customers/delete/${cusId}`, null);
 
       return cusId;
     } catch (error) {
@@ -99,17 +76,11 @@ export const deleteCustomer = createAsyncThunk(
 
 export const createCustomer = createAsyncThunk(
   "customer/createCustomer",
-  async (customerData, { getState, rejectWithValue }) => {
+  async (customerData, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      const response = await axios.post(
-        `${API_BASE_URL}/customers`,
-        customerData,
-        {
-          headers: {
-            Authorization: `Bearer ${auth.token}`,
-          },
-        }
+      const response = await apiClient.post(
+        `/customers`,
+        customerData
       );
 
       return response.data;

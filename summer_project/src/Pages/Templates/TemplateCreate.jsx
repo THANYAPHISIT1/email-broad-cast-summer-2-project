@@ -1,11 +1,10 @@
 import  { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { API_BASE_URL } from '../../utils/api';
 import Sidebar from "../../Components/Layouts/Sidebar.jsx";
 import TopNav from "../../Components/Layouts/TopNav.jsx";
 import Editor from "../../Components/Layouts/Editor.jsx";
 import NavbarTemplate from "../../Components/Layouts/NavbarTemplate.jsx";
+import { apiClient } from "../../utils/api";
 
 
 const TemplateCreate = () => {
@@ -30,18 +29,13 @@ const TemplateCreate = () => {
     try {
 
       // forbidden then complete
-      const authToken = localStorage.getItem('token')
       
       const postData = {
         TName: data.navbarData, 
         TContent: data.editorData 
       };
 
-      const response = await axios.post(`${API_BASE_URL}/templates`, postData, {
-        headers: {
-          'Authorization': `Bearer ${authToken}`
-        }
-      });
+      const response = await apiClient.post(`/templates`, postData);
 
       console.log("Template Created successfully:", response.data);
       alert("Template Created successfully!");

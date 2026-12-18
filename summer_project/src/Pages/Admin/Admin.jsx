@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { IoPersonOutline } from "react-icons/io5";
-import { API_BASE_URL } from '../../utils/api';
 import TopNav from "../../Components/Layouts/TopNav";
 import Sidebar from "../../Components/Layouts/Sidebar";
-import axios from "axios";
+import { apiClient } from "../../utils/api";
 
 const Admin = () => {
   const [admins, setAdmins] = useState([]);
@@ -17,12 +16,7 @@ const Admin = () => {
     const fetchAdmins = async (page) => {
       setLoading(true);
       try {
-        const authToken = localStorage.getItem('token');
-        const response = await axios.get(`${API_BASE_URL}/admins?page=${page}`, {
-          headers: {
-            'authorization': `Bearer ${authToken}`
-          }
-        });
+        const response = await apiClient.get(`/admins?page=${page}`);
         const data = response.data;
 
         setAdmins(data.admin);
