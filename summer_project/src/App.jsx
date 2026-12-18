@@ -1,5 +1,5 @@
 import "./App.css";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./Pages/LoginPages/Login";
 import Register from "./Pages/LoginPages/Register";
 import Broadcast from "./Pages/Broadcasts/Broadcast";
@@ -11,9 +11,6 @@ import CustomerEdit from "./Pages/Customers/CustomerEdit";
 import TestingGround from "./TestingGround";
 import CtrBroadcast from "./Pages/Broadcasts/CtrBroadcast";
 import Admin from "./Pages/Admin/Admin";
-import AddNewAdmin from "./Pages/Admin/AddNewAdmin";
-import AdminEdit from "./Pages/Admin/AdminEdit";
-import DetailAndEditAdmin from "./Pages/Admin/DetailandEditAdmin";
 import UpdateTemplate from "./Pages/Templates/TemplateEdit";
 import BCCContentDetail from "./Pages/Broadcasts/Content/BCContentDetail";
 import Transection from "./Pages/Transection/Transection";
@@ -33,9 +30,9 @@ function App() {
             <ProtectedRoute>
               <Routes>
                 <Route path="/" element={<Broadcast />} />
-                <Route path="DetailAndEditAdmin" element={<DetailAndEditAdmin />} />
-                <Route path="/AdminEdit" element={<AdminEdit />} />
-                <Route path="/AddNewAdmin" element={<AddNewAdmin />} />
+                <Route path="/DetailAndEditAdmin" element={<Navigate to="/Admin" replace />} />
+                <Route path="/AdminEdit" element={<Navigate to="/Admin" replace />} />
+                <Route path="/AddNewAdmin" element={<Navigate to="/Admin" replace />} />
                 <Route path="/Admin" element={<Admin />} />
                 <Route path="template/create" element={<TemplateCreate />} />
                 <Route path="/template/edit/:TID" element={<UpdateTemplate />} />
