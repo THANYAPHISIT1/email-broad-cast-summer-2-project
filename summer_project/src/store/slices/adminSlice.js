@@ -1,18 +1,12 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import { apiClient } from "../../utils/api";
 
-import { API_BASE_URL } from "../../utils/api";
 
 export const fetchAdmins = createAsyncThunk(
   "admin/fetchAdmins",
-  async ({ page = 1 }, { getState, rejectWithValue }) => {
+  async ({ page = 1 }, { rejectWithValue }) => {
     try {
-      const { auth } = getState();
-      const response = await axios.get(`${API_BASE_URL}/admins?page=${page}`, {
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      });
+      const response = await apiClient.get(`/admins?page=${page}`);
 
       return response.data;
     } catch (error) {

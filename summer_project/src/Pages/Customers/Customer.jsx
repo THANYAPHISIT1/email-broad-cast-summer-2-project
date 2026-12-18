@@ -2,12 +2,11 @@ import { Link } from "react-router-dom";
 import Select from "react-select";
 import { useState, useEffect } from "react";
 import { IoPersonOutline } from "react-icons/io5";
-import { API_BASE_URL } from '../../utils/api';
 import TopNav from "../../Components/Layouts/TopNav";
 import Sidebar from "../../Components/Layouts/Sidebar";
 import { Button } from "@nextui-org/button";
-import axios from "axios";
 import { Pagination } from "@nextui-org/react"; 
+import { apiClient } from "../../utils/api";
 
 const Customer = () => {
   const [customers, setCustomers] = useState([]);
@@ -17,13 +16,8 @@ const Customer = () => {
 
   const fetchCustomers = async (page, tags) => {
     try {
-      const authToken = localStorage.getItem('token');
       const tagsQuery = tags.length > 0 ? `&selectedLevel=${tags.map(tag => tag.value).join(',')}` : '';
-      const response = await axios.get(`${API_BASE_URL}/customers?page=${page}${tagsQuery}`, {
-        headers: {
-          'Authorization': `Bearer ${authToken}`
-        }
-      });
+      const response = await apiClient.get(`/customers?page=${page}${tagsQuery}`);
 
       const data = response.data;
       setCustomers(data.customers);

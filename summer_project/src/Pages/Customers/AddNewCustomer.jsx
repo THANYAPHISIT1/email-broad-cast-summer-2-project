@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import axios from 'axios'; // Import Axios
-import { API_BASE_URL } from '../../utils/api';
 import TopNav from '../../Components/Layouts/TopNav';
 import Sidebar from '../../Components/Layouts/Sidebar';
 import Select from 'react-select';
 import { useNavigate } from 'react-router-dom';
+import { apiClient } from "../../utils/api";
 
 
 function AddNewCustomer() {
@@ -28,20 +27,14 @@ function AddNewCustomer() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const authToken = localStorage.getItem('token');
 
     try {
-      const response = await axios.post(
-        `${API_BASE_URL}/customers`,
+      const response = await apiClient.post(
+        `/customers`,
         {
           CusName: name,
           CusEmail: email,
           CusLevel: level
-        },
-        {
-          headers: {
-            'Authorization': `Bearer ${authToken}`
-          }
         }
       );
       console.log('Response:', response);

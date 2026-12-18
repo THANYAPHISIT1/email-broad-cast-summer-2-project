@@ -1,14 +1,13 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
 import { jwtDecode } from "jwt-decode";
+import { apiClient } from "../../utils/api";
 
-import { API_BASE_URL } from "../../utils/api";
 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
   async ({ AUsername, APassword }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${API_BASE_URL}/login`, {
+      const response = await apiClient.post(`/login`, {
         AUsername,
         APassword,
       });
@@ -34,7 +33,7 @@ export const registerUser = createAsyncThunk(
   "auth/registerUser",
   async ({ AEmail, AUsername, APassword }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${API_BASE_URL}/register`, {
+      const response = await apiClient.post(`/register`, {
         AEmail,
         AUsername,
         APassword,

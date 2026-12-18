@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios'; // Import Axios
-import { API_BASE_URL } from '../../utils/api';
 import TopNav from '../../Components/Layouts/TopNav';
 import Sidebar from '../../Components/Layouts/Sidebar';
 import Select from 'react-select';
 import { useNavigate, useParams } from 'react-router-dom';
 import {Button} from "@nextui-org/react";
 import {UserIcon} from '../../Components/Input_btn/UserIcon';
+import { apiClient } from "../../utils/api";
 
 function CustomerEdit() {
   const [name, setName] = useState(null);
@@ -29,12 +28,7 @@ function CustomerEdit() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const authToken = localStorage.getItem('token')
-        const response = await axios.get(`${API_BASE_URL}/customers/${CusID}`,{
-          headers: {
-            'Authorization': `Bearer ${authToken}`
-          }
-        });
+        const response = await apiClient.get(`/customers/${CusID}`);
 
         const customerData = response.data.customer[0]
 
@@ -54,20 +48,14 @@ function CustomerEdit() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const authToken = localStorage.getItem('token'); // Retrieve the token from localStorage
 
     try {
-      await axios.put(
-        `${API_BASE_URL}/customers/${CusID}`,
+      await apiClient.put(
+        `/customers/${CusID}`,
         {
           CusName: name,
           CusEmail: email,
           CusLevel: level
-        },
-        {
-          headers: {
-            'Authorization': `Bearer ${authToken}`
-          }
         }
       );
 
@@ -88,10 +76,7 @@ function CustomerEdit() {
 
   const handleDelete = async () => {
     try {
-      const authToken = localStorage.getItem('token');
-      await axios.put(`${API_BASE_URL}/customers/delete/${CusID}`, null, {
-        headers: { 'Authorization': `Bearer ${authToken}` }
-      });
+      await apiClient.put(`/customers/delete/${CusID}`, null);
       navigate("/customers");
     } catch (error) {
       console.error('Error deleting customer:', error);

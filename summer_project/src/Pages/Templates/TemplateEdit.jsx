@@ -1,12 +1,11 @@
 
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
-import { API_BASE_URL } from '../../utils/api';
 import Sidebar from "../../Components/Layouts/Sidebar.jsx";
 import TopNav from "../../Components/Layouts/TopNav.jsx";
 import Editor from "../../Components/Layouts/Editor.jsx";
 import NavbarTemplate from "../../Components/Layouts/NavbarTemplate.jsx";
+import { apiClient } from "../../utils/api";
 
 const UpdateTemplate = () => {
   const { TID } = useParams();
@@ -20,14 +19,8 @@ const UpdateTemplate = () => {
   useEffect(() => {
     const fetchTemplateData = async () => {
       try {
-        const authToken = localStorage.getItem("token");
-        const response = await axios.get(
-          `${API_BASE_URL}/templates/${TID}`,
-          {
-            headers: {
-              Authorization: `Bearer ${authToken}`,
-            },
-          }
+        const response = await apiClient.get(
+          `/templates/${TID}`
         );
         const templateData = response.data.template[0];
         console.log(templateData)
@@ -53,20 +46,14 @@ const UpdateTemplate = () => {
 
   const updateTemplate = async () => {
     try {
-      const authToken = localStorage.getItem("token");
       const putData = {
         TName: templateData.TName,
         TContent: templateData.TContent,
       };
 
-      await axios.put(
-        `${API_BASE_URL}/templates/${TID}`,
-        putData,
-        {
-          headers: {
-            Authorization: `Bearer ${authToken}`,
-          },
-        }
+      await apiClient.put(
+        `/templates/${TID}`,
+        putData
       );
 
       console.log("Template updated successfully!");
