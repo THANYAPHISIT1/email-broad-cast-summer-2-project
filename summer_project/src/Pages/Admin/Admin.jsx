@@ -1,74 +1,150 @@
-import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { IoPersonOutline } from "react-icons/io5";
 import TopNav from "../../Components/Layouts/TopNav";
 import Sidebar from "../../Components/Layouts/Sidebar";
-import { apiClient } from "../../utils/api";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import {
+  fetchProfile,
+  updateProfile,
+  clearSaved,
+  selectProfile,
+  selectProfileLoading,
+  selectProfileSaving,
+  selectProfileError,
+  selectProfileSaved,
+} from "../../store/slices/adminSlice";
+import { validateProfileForm } from "../validator/profileValidator";
+
+const inputClass =
+  "shadow appearance-none border rounded py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline w-full max-w-md";
 
 const Admin = () => {
-  const [admins, setAdmins] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [, setTotalPages] = useState(1);
-  const [, setLoading] = useState(true);
-  const [, setError] = useState(null);
+  const dispatch = useAppDispatch();
+  const profile = useAppSelector(selectProfile);
+  const loading = useAppSelector(selectProfileLoading);
+  const saving = useAppSelector(selectProfileSaving);
+  const apiError = useAppSelector(selectProfileError);
+  const saved = useAppSelector(selectProfileSaved);
+
+  const [AEmail, setAEmail] = useState("");
+  const [APassword, setAPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [formError, setFormError] = useState("");
 
   useEffect(() => {
-    const fetchAdmins = async (page) => {
-      setLoading(true);
-      try {
-        const response = await apiClient.get(`/admins?page=${page}`);
-        const data = response.data;
+    dispatch(clearSaved());
+    dispatch(fetchProfile());
+  }, [dispatch]);
 
-        setAdmins(data.admin);
-        setCurrentPage(page);
-        setTotalPages(data.totalPages);
-      } catch (error) {
-        console.error('Error fetching admins:', error);
-        setError('Failed to fetch admins');
-      } finally {
-        setLoading(false);
-      }
-    };
+  useEffect(() => {
+    if (profile) setAEmail(profile.AEmail || "");
+  }, [profile]);
 
-    fetchAdmins();
-    }, [currentPage]);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (saving) return;
+    dispatch(clearSaved());
+
+    const message = validateProfileForm({ AEmail, APassword, confirmPassword });
+    setFormError(message);
+    if (message) return;
+
+    const result = await dispatch(updateProfile({ AEmail, APassword }));
+    if (updateProfile.fulfilled.match(result)) {
+      setAPassword("");
+      setConfirmPassword("");
+    }
+  };
+
+  const error = formError || apiError;
 
   return (
     <div>
-            <TopNav />
-            <Sidebar />
-            <div className='ml-64 mt-16 py-3'>
-                <header className="flex justify-between items-center bg-white text-black text-3xl font-bold pl-8 px-2 py-4 mb-8 border-b border-gray-200">
-                    <h2>Admin</h2>
-                    <Link to="/AddNewAdmin">
-                        <button type="button" className="text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800">
-                            Add new Admin
-                        </button>
-                    </Link>
-                </header>
+      <TopNav />
+      <Sidebar />
+      <div className="ml-64 mt-16 py-3">
+        <header className="flex items-center bg-white text-black text-3xl font-bold pl-8 px-2 py-4 mb-8 border-b border-gray-200">
+          <h2>Profile</h2>
+        </header>
 
-                <div>
-                    {admins.map(admin => (
-                        <div key={admin.AID} className='border-b rounded-xl border-gray-700 flex justify-between items-center px-4 py-2 ml-6 mr-16'>
-                            <div className='flex'>
-                                <div>
-                                    <IoPersonOutline className='text-6xl' />
-                                </div>
-                                <div className='pl-5 pt-2'>
-                                    <div className='flex'>
-                                        <p className='font-medium font-sans text-xl rounded pl-4 pr-2 content-center'>{admin.AUsername}</p>
-                                    </div>
-                                    <div className='flex font-medium font-sans text-sm rounded py-0.5 px-4 mr-1/2 pb-2.5'>
-                                        <h4>Email:</h4>
-                                        <p className='font-medium font-sans text-sm rounded pl-1'>{admin.AEmail}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+        {loading && !profile ? (
+          <p className="ml-8 text-gray-600">Loading your profile...</p>
+        ) : (
+          <form onSubmit={handleSubmit} className="ml-8 mr-16 max-w-xl" noValidate>
+            <div className="flex items-center mb-6">
+              <IoPersonOutline className="text-6xl" />
+              <div className="pl-5">
+                <p className="text-sm text-gray-500">Username</p>
+                <p className="font-medium text-xl">{profile?.AUsername || "-"}</p>
+              </div>
             </div>
-        </div>
+
+            <div className="mb-4">
+              <label className="block text-black text-sm font-bold mb-2" htmlFor="AEmail">
+                Email
+              </label>
+              <input
+                id="AEmail"
+                type="email"
+                className={inputClass}
+                value={AEmail}
+                onChange={(e) => setAEmail(e.target.value)}
+                autoComplete="email"
+              />
+            </div>
+
+            <p className="text-sm text-gray-500 mb-2">
+              Leave the password fields empty to keep your current password.
+            </p>
+            <div className="mb-4">
+              <label className="block text-black text-sm font-bold mb-2" htmlFor="APassword">
+                New password
+              </label>
+              <input
+                id="APassword"
+                type="password"
+                className={inputClass}
+                value={APassword}
+                onChange={(e) => setAPassword(e.target.value)}
+                autoComplete="new-password"
+              />
+            </div>
+            <div className="mb-6">
+              <label className="block text-black text-sm font-bold mb-2" htmlFor="confirmPassword">
+                Confirm new password
+              </label>
+              <input
+                id="confirmPassword"
+                type="password"
+                className={inputClass}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                autoComplete="new-password"
+              />
+            </div>
+
+            {error && (
+              <p role="alert" className="mb-4 text-sm text-red-600">
+                {error}
+              </p>
+            )}
+            {saved && !error && (
+              <p role="status" className="mb-4 text-sm text-green-700">
+                Your profile was saved.
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={saving || !profile}
+              className="bg-blue-500 hover:bg-blue-700 disabled:opacity-50 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            >
+              {saving ? "Saving..." : "Save"}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
   );
 };
 
